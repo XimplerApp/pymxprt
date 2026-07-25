@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>CERTIFICACIONES | </title>
+    
+    <link href="/webapp/plugins/sweetAlertStyles?v=DIGwvMpCliAizyfkvxtwlbWlTlBjT6Oacu-KXmMEz_I1" rel="stylesheet"/>
+
+    <link href="/webapp/plugins/summernoteStyles?v=RuSmaYwcLJ094AjXfJKQEwsGG177ABj5__XhxYN6EmQ1" rel="stylesheet"/>
+
+    <link href="/webapp/Content/plugins/dropzone/dropZoneStyles?v=z-6eng8QvagiPHDfLucbECNLkkzinOY47KpTkDSo4Qc1" rel="stylesheet"/>
+
+    <link href="/webapp/plugins/jasnyBootstrapStyles?v=O0wiM5pUk7qBUU6W6XlsblDykajR0HFOKSwppf4n5V81" rel="stylesheet"/>
+
+    <link href="/webapp/plugins/laddaStyles?v=yc64r5dHG6zZxJTHO4IdqR5ggrW7VuvMO4wrfoSql9M1" rel="stylesheet"/>
+
+    <style>
+        .onoffswitch-inner:before {
+            content: "Si" !important;
+        }
+        .onoffswitch-inner:after {
+            content: "No" !important;
+        }
+        .icon-invisible {
+            visibility: hidden;
+        }
+        [data-dz-thumbnail] {
+            max-width: 100%;
+            height: auto;      
+        }
+        .dz-details{
+            display: none !important;    
+        }
+        .dz-progress{
+            display: none !important; 
+        }
+        .dz-image{
+            display: inline-block !important;
+            vertical-align: middle !important;
+            height: 100% !important;
+            padding: 5px !important;
+            border-radius: 3px !important;
+        }
+        
+        .wrapper-content > .sk-spinner { display: none; }
+        .wrapper-content.sk-loading { position: relative; }
+        .wrapper-content.sk-loading:after {
+            content: '';
+            background-color: rgba(255,255,255,0.7);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+
+        }
+        .wrapper-content.sk-loading > .sk-spinner {
+            display: block;
+            position: absolute;
+            bottom: 20%;
+            left: 0;
+            right: 0;
+            z-index: 2000;
+        }
+        
+    </style>
+
+    <link href="/webapp/Content/css?v=RD5w2Yc9lSopxzePGyWKwejJ1AEcZmblsTyB8oq0DD81" rel="stylesheet"/>
+
+    <link href="/webapp/font-awesome/css?v=DflssCBZ33-fbCQLzF_3_aSovPaot1-Wke8DTj1OtiE1" rel="stylesheet"/>
+
+    <script src="/webapp/bundles/jquery?v=ha3AF5JOo_ATbHsyiO5PLov2zGhiSlZNisxmKsecJQw1"></script>
+
+    <script src="/webapp/bundles/bootstrap?v=259GRi7C-wqLujdSFf7c8eD78BQusV-wO1OdFdk_FUc1"></script>
+
+    <script src="/webapp/plugins/slimScroll?v=bGgGDY3UTI9VNJE7wQyPMiigKJJA3dxIQn21QJItZmM1"></script>
+
+    <script src="/webapp/bundles/inspinia?v=vrvWImkkggudZlbYJHUwxiMjbVE0tBXlxN4YIId8OKY1"></script>
+
+    
+    <script src="/webapp/plugins/sweetAlert?v=u2vzU0mI_XiNwWn1JLDjOJnJLey63Q7fSPwdIyLOVDs1"></script>
+
+    <script src="/webapp/plugins/nestable?v=unexrGT_sVqZHO1OGgfksR7eOUGtkWw7SpyA0Iz0vqQ1"></script>
+
+    <script src="/webapp/plugins/summernote?v=V97teiO8vXHITEJWbNSB3JoYd7UBf5j598Bnh7UtVrE1"></script>
+
+    <script src="/webapp/bundles/sailUtils?v=rR9absgAi0ZsI0hX5h9QwOfunSsC4nECOngu9VofqlI1"></script>
+
+    <script src="/webapp/plugins/dropZone?v=mIFqayuXdHogq_9q1TkVLg0UyRT7H-x16Se82ZyL3YA1"></script>
+
+    <script src="/webapp/plugins/jasnyBootstrap?v=3IVwdUIH11MpM8nzPu64yIx2_n_8SvSOrPUsi8Z4oxQ1"></script>
+
+    <script src="/webapp/plugins/ladda?v=6VSeZnukpWNcZebgJRUkKNxTZxgT3us20ERRqvRNVMw1"></script>
+
+
+
+    <script type="text/javascript">
+    
+    window.btoaN = window.btoa;
+    window.atobN = window.atob;
+    window.btoa = function (base){ try { return btoaN(base)} catch(err){ return btoaN(unescape(encodeURIComponent(base)));}}
+    window.atob = function (base){ try { return decodeURIComponent(escape(atobN(base)));} catch(err){  return atobN(base); }}
+    function uuidv4() {
+          return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+            var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+            return v.toString(16);
+          });
+        }
+        
+        var b64Logo="";
+        var fileNameLogo="";
+        var contentTypeLogo="";
+        var fileSize=0;
+        
+        var b64Marca="";
+        var fileNameMarca="";
+        var contentTypeMarca="";
+        var fileSizeMarca=0;
+        
+        var quiz_nextId = 0;
+        var activeTemaEdit;
+        
+        
+function UploadInteractiveFile()
+{
+    var l = $( '#btnProcesar' ).ladda();
+    l.ladda( 'start' );
+      
+    var file_data = $('#fileInteractive').prop('files')[0];   
+    var form_data = new FormData();                  
+    form_data.append('file', file_data);                           
+    $.ajax({
+        url: '/webapp/Files/FileManager/Upload', 
+        dataType: 'json',
+        cache: false,
+        contentType: false,
+        processData: false,
+        data: form_data,                         
+        type: 'post',
+        success: function(_response){
+            Api.call('UPLOADFILE',{ id : _response.id },function(data){ $('#urlVideo').val(data.url); l.ladda('stop');},function(){console.log('Error')});
+            console.log(_response); 
+        }
+     });
+}
+
+function cambioTipoVideo()
+{
+
+    var selected =  $("#tipo_video").val();
+
+    if (selected == 2) {
+        $(".tipo_video_interactivo_group").show();
+    }else{
+        $(".tipo_video_interactivo_group").hide();
+    }
+    
+    if (selected == 1) $("#label-video").text("Link de Video");
+    if (selected == 2) $("#label-video").text("Link de Video interactivo");
+    if (selected == 3) $("#label-video").text("Enlace externo");
+}
+
+function tema_editar(self)
+{
+    limpiarModalTema();
+    if(self.data('json') !== undefined && self.data('json') !== '')
+    {
+        activeTemaEdit = JSON.parse(atob(self.data('json')));
+
+        $('#titulo-tema').val(activeTemaEdit.titulo);
+        if('tipo' in activeTemaEdit.video){
+            $('#tipo_video').val(activeTemaEdit.video.tipo);
+        } else {
+            var ytMatch  = activeTemaEdit.video.link.trim().match(/^(?:https?:\/\/)?(?:www\.)?(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))((\w|-){11})(?:\S+)?$/);
+            if(ytMatch && ytMatch[1].length){
+                $('#tipo_video').val(1);
+            }
+            else if(activeTemaEdit.video.link.trim().startsWith('interactive://')){
+                $('#tipo_video').val(2);
+            }
+            else{
+                $('#tipo_video').val(3);
+            }
+            
+        }
+        cambioTipoVideo();
+       
+        $('#urlVideo').val(activeTemaEdit.video.link);
+        $('#ejercicio_descripcion').val(activeTemaEdit.ejercicio.descripcion);
+        var preguntas =  activeTemaEdit.ejercicio.preguntas;
+        var newElement='';
+        if(preguntas != null)
+        preguntas.forEach( function(item){
+            
+              newElement+=`<li class="dd-item dd3-item clearQuiz" data-id="${item.id}" data-nombre="${item.nombre}" data-optionvalue="0">`;
+              newElement+='<div class="dd-handle dd3-handle"><span class="label label-info"></span></div>';
+              newElement+='<div class="dd3-content" style="height: auto !important;min-height:40px">';
+              newElement+= `<span contenteditable class="col-md-9" onfocusout="quiz_changeElementText('${item.id}')" id="span_${item.id}">${item.nombre}</span>`;
+              newElement+='<div class="pull-right"><div class="switch" data-switchparentid="'+item.id+'" style="text-align:right;display:none"><div class="onoffswitch"><input class="onoffswitch-checkbox" type="checkbox" id="'+item.id+'" data-type="optionValue" data-parentid="'+item.id+'" style="text-align:right;display:none" >';
+              newElement+='<label class="onoffswitch-label" for="'+item.id+'"><span class="onoffswitch-inner"></span><span class="onoffswitch-switch"></span></label></div></div>';
+              newElement+=`<a class="button-delete text-danger" onclick="quiz_deleteElement('${item.id}')" ><i class="fa fa-close"></i></a>`;
+              newElement+='</div><div class="clearfix"></div></div>';
+              
+              if(item.children != null)
+              if(item.children.length > 0)
+              {
+                  newElement+='<ol class="dd-list">';
+                  item.children.forEach( function(child){
+                      console.log(child.nombre,child.optionvalue)
+                      var checked = child.optionvalue? 'checked':'';
+                      console.log(child.nombre,checked)
+                      newElement+=`<li class="dd-item dd3-item clearQuiz" data-id="${child.id}" data-nombre="${child.nombre}" data-optionvalue="0">`;
+                      newElement+='<div class="dd-handle dd3-handle"><span class="label label-info"></span></div>';
+                      newElement+='<div class="dd3-content" style="height: auto !important;min-height:40px">';
+                      newElement+= `<span contenteditable  class="col-md-9" onfocusout="quiz_changeElementText('${child.id}')" id="span_${child.id}">${child.nombre}</span>`;
+                      newElement+='<div class="pull-right"><div class="btn-group"><div class="switch btn" data-switchparentid="'+child.id+'" style="text-align:right;display:inline-block"><div class="onoffswitch"><input class="onoffswitch-checkbox" type="checkbox" id="'+child.id+'" data-type="optionValue" data-parentid="'+child.id+'" style="text-align:right;" '+checked+'>';
+                      newElement+='<label class="onoffswitch-label" for="'+child.id+'"><span class="onoffswitch-inner"></span><span class="onoffswitch-switch"></span></label></div></div>';
+                      newElement+=`<a class="btn button-delete text-danger" onclick="quiz_deleteElement('${child.id}')" ><i class="fa fa-close"></i></a></div>`;
+                      newElement+='</div><div class="clearfix"></div></div></li>';
+                      
+                  });
+                  newElement+='</ol>';
+              }
+              newElement+='</li>';
+        });
+        $('#nestableElements').append($(newElement));
+        
+        
+        
+         $('#modalTemas').modal('show');
+    }
+    
+}
+
+function tema_aceptar()
+{
+    quiz_updateOutput();
+    if(activeTemaEdit===undefined)
+    {
+        var tema = {
+            id: uuidv4(),
+            titulo : $('#titulo-tema').val(),
+            video : { id: uuidv4(), link: $('#urlVideo').val(), tipo: $("#tipo_video").val()},
+            ejercicio: {id: uuidv4(), descripcion : $('#ejercicio_descripcion').val(), preguntas : $('#nestableEjecicio').nestable('serialize')}
+        };
+        creaNestableTema(tema);
+    }
+    else{
+        
+        activeTemaEdit.titulo = $('#titulo-tema').val();
+        activeTemaEdit.video.tipo = $('#tipo_video').val();
+        activeTemaEdit.video.link = $('#urlVideo').val();
+        activeTemaEdit.ejercicio.descripcion =$('#ejercicio_descripcion').val();
+        activeTemaEdit.ejercicio.preguntas =$('#nestableEjecicio').nestable('serialize');
+        $('#'+activeTemaEdit.id).data('nombre',$('#titulo-tema').val());
+        $('#'+activeTemaEdit.id).data('json',btoa(JSON.stringify(activeTemaEdit)));
+        $('#span_'+activeTemaEdit.id).html(activeTemaEdit.titulo);
+        updateNestableTema(activeTemaEdit);
+    }
+    limpiarModalTema();
+    $('#modalTemas').modal('hide');
+    
+}
+function limpiarModalTema()
+{
+    $('#titulo-tema').val('');
+    $('#tipo_video').val(1);
+    $('#urlVideo').val('');
+    $('#urlVideo').data('id','');
+    $('#ejercicio_descripcion').val('');
+    $('.clearQuiz').remove();
+    activeTemaEdit = undefined;
+}
+function creaNestableTema(tema)
+{
+    
+    var newElement='';
+      newElement+='<li class="dd-item dd3-item " id="'+tema.id+'" data-id="'+tema.id+'" data-nombre="'+tema.titulo+'" data-json="'+btoa(JSON.stringify(tema))+'">'
+      newElement+='<div class="dd-handle dd3-handle"><span class="label label-info"></span></div>';
+      newElement+='<div class="dd3-content" style="height: auto !important;min-height:40px">';
+      newElement+=`<span contenteditable onfocusout="quiz_changeElementText('${tema.id}')" id="span_${tema.id}">${tema.titulo}</span>`;
+      newElement+='<div class="pull-right btn-group">';
+      newElement+='<i id="yt_'+tema.id+'" class="btn btn-xs fa fa-youtube-play icon-invisible"></i><i id="ej_'+tema.id+'" class="btn btn-xs fa fa-list icon-invisible"></i>';
+      newElement+=`<a class="button-edit text-warning btn btn-xs" onclick="tema_editar($('#${tema.id}'))" ><i class="fa fa-edit"></i></a>`;
+      newElement+=`<a class="button-delete text-danger btn btn-xs" onclick="quiz_deleteElement('${tema.id}')" ><i class="fa fa-close"></i></a>`;
+      newElement+='</div></div></li>';
+      $('#nestableTemasElements').append(newElement);
+      updateNestableTema(tema);
+}
+function updateNestableTema(tema)
+{
+    var video =  tema.video.link == ""?"icon-invisible":"";
+    var preguntas = tema.ejercicio.preguntas.length == 0?"icon-invisible":"";
+    $('#yt_'+tema.id).removeClass('icon-invisible').addClass(video);
+    $('#ej_'+tema.id).removeClass('icon-invisible').addClass(preguntas);
+}
+var quiz_updateOutput = function (e) {
+  $('[data-type=optionValue]').each(function() {
+    $('[data-id='+$( this ).data('parentid')+']').data('optionvalue',$( this ).prop("checked"));
+  });
+  };
+var quiz_agregarElemento = function(){
+  var nombre=$("#txtNuevoElemento").val();
+  if(nombre == ''){
+      swal("Requerido", "El nuevo elemento no puede estar vacio!", "warning");
+      return;
+  }
+    var quiz_nextId = uuidv4();
+      var newElement='';
+      newElement+=`<li class="dd-item dd3-item clearQuiz" data-id="${quiz_nextId}" data-nombre="${nombre}" data-optionvalue="0">`;
+      newElement+='<div class="dd-handle dd3-handle"><span class="label label-info"></span></div>';
+      newElement+='<div class="dd3-content" style="height: auto !important;min-height:40px">';
+      newElement+= `<span contenteditable onfocusout="quiz_changeElementText('${quiz_nextId}')" id="span_${quiz_nextId}">${nombre}</span>`;
+      newElement+='<div class="pull-right"><div class="btn-group"><div class="switch btn" data-switchparentid="'+quiz_nextId+'" style="text-align:right;display:none"><div class="onoffswitch"><input class="onoffswitch-checkbox" type="checkbox" id="'+quiz_nextId+'" data-type="optionValue" data-parentid="'+quiz_nextId+'" style="text-align:right;display:none" >';
+      newElement+='<label class="onoffswitch-label" for="'+quiz_nextId+'"><span class="onoffswitch-inner"></span><span class="onoffswitch-switch"></span></label></div></div>';
+      newElement+=`<a class="btn button-delete text-danger" onclick="quiz_deleteElement('${quiz_nextId}')" ><i class="fa fa-close"></i></a></div>`;
+      newElement+='</div></div></li>';
+      $('#nestableElements').append(newElement);
+     $("#txtNuevoElemento").val("");
+  };
+  
+                                    
+  function quiz_changeElementText(id){
+      console.log('quiz_changeElementText',$('[data-id='+id+']'));
+    var texto=$("#span_"+id).text();
+    $('[data-id='+id+']').data("nombre",texto);
+   }
+   
+   function quiz_deleteElement(id){
+       $('[data-id='+id+']').remove();
+   }
+   var css = `
+   .dd3-handle{
+      height: 100% !important;
+    }
+    .dd3-content{
+        height: 100% !important;
+    }`;
+    head = document.head || document.getElementsByTagName('head')[0],
+    style = document.createElement('style');
+    style.type = 'text/css';
+    if (style.styleSheet){
+      // This is required for IE8 and below.
+      style.styleSheet.cssText = css;
+    } else {
+      style.appendChild(document.createTextNode(css));
+    }
+  head.appendChild(style);
+  function quiz_reloadNestable(){
+    $('#nestableEjecicio').nestable({
+             dropCallback: function(details) {
+                console.log("details",details);
+                    if(details.destId==null){
+                        //ES PREGUNTA SE DEBE OCULTAR EL INPUT
+                        $('[data-switchparentid='+details.sourceId+']').css("display","none");
+                        $('[data-parentid='+details.sourceId+']').prop("checked", false);
+                        $('[data-id='+details.sourceId+']').data("optionvalue",false);  
+                        $('[data-id='+details.sourceId+']').data("idopcion","");  
+                        //quiz_updateOutput($('#nestable').data('output', $('#nestable-output')));   
+                    }
+                    else{
+                        //ES HIJO HABILITAR LA OPCION DE VALOR
+                        $('[data-id='+details.sourceId+']').data("idpregunta","")
+                        $('[data-switchparentid='+details.sourceId+']').css("display","inline-block");
+                        //quiz_updateOutput($('#nestable').data('output', $('#nestable-output')));   
+                    }
+                },
+                group: 1,
+                maxDepth:2,
+    });
+    
+ }
+  function tema_reloadNestable(){
+    $('#nestableTemas').nestable({
+            group: 1,
+            maxDepth:1
+    });
+    
+ }
+ 
+    $(document).ready(function () {
+        cambioTipoVideo();
+        
+         $( "#txtNuevoElemento" ).keydown(function( event ) {
+          if ( event.which == 13 ) {
+           event.preventDefault();
+           quiz_agregarElemento();
+          }
+          });
+        quiz_reloadNestable();
+         tema_reloadNestable();
+        var myDropzone, dzMarcaAgua;
+        
+        $("#logoUpload").dropzone({
+            url: "/webapp/HelperAction/Upload",
+            autoProcessQueue: false,
+            maxFilesize: 4,
+            maxFiles: 1,
+            addRemoveLinks: true,
+            uploadMultiple: true,
+            dictRemoveFile: "Eliminar Archivo",
+            dictDefaultMessage:"Arrastra archivo aqui para subir",
+            acceptedFiles: "image/jpeg,image/png,image/gif,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/docx,application/pdf,text/xml,application/xml,application/msword,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            init:function(){
+                //var submitButton = document.querySelector("#enviarCorreo");
+                //var closeButton = document.querySelector("#btnCerrarModal");
+                myDropzone = this; 
+                myDropzone.on("addedfile", function(file) {
+                    if (!file.type.match(/image.*/)) {
+                        // This is not an image, so Dropzone doesn't create a thumbnail.
+                        // Set a default thumbnail:
+                        myDropzone.emit("thumbnail", file, "../Content/images/file-icon.png");
+                        // You could of course generate another image yourself here,
+                        // and set it as a data url.
+                    }
+                    else{
+                        console.log("lala",file);
+                        var reader =new FileReader();
+                        reader.onload = handleReaderLoad;
+                        reader.readAsDataURL(file);
+                        function handleReaderLoad(evt){
+                        b64Logo=evt.target.result;
+                        fileNameLogo=file.name;
+                        fileSize=file.size;
+                        contentTypeLogo=file.type;
+                    }
+                }
+            });
+            $("#logoUpload").toggleClass("dropzone");
+            },
+            success: function (file, response) {
+                var imgName = response;
+                file.previewElement.classList.add("dz-success");  
+                myDropzone.options.maxFiles = 0;
+            },
+            error: function (file, response) {
+                if (!file.accepted) {
+                    swal('Ficheros', 'No se acepta este tipo de archivo!', 'error');
+                    this.removeFile(file);
+                }
+            },
+            maxfilesexceeded: function (file) {
+                swal('Ficheros', 'Solo se puede subir un archivo!', 'error');
+            },
+            complete: function (file, resp) {
+                if (this.getUploadingFiles().length === 0 && this.getQueuedFiles().length === 0) {
+                }
+            },removedfile: function (file) {
+                var _ref;
+                if (file.previewElement) {
+                    if ((_ref = file.previewElement) != null) {
+                        _ref.parentNode.removeChild(file.previewElement);
+                    }
+                }
+                b64Logo="";
+                fileNameLogo="";
+                contentTypeLogo="";
+                fileSize=0;
+                myDropzone.options.maxFiles = 1;
+            }
+        });
+
+        $("#marcaAguaUpload").dropzone({
+            url: "/webapp/HelperAction/Upload",
+            autoProcessQueue: false,
+            maxFilesize: 4,
+            maxFiles: 1,
+            addRemoveLinks: true,
+            uploadMultiple: true,
+            dictRemoveFile: "Eliminar Archivo",
+            dictDefaultMessage:"Arrastra archivo aqui para subir",
+            acceptedFiles: "image/jpeg,image/png,image/gif,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/docx,application/pdf,text/xml,application/xml,application/msword,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            init:function(){
+                dzMarcaAgua = this; 
+                dzMarcaAgua.on("addedfile", function(file) {
+                    console.log('dropzone',file)
+                    if (!file.type.match(/image.*/)) {
+                        dzMarcaAgua.emit("thumbnail", file, "../Content/images/file-icon.png");
+                    }
+                    else{
+                        console.log("lala",file);
+                        var reader =new FileReader();
+                        reader.onload = handleReaderLoad;
+                        reader.readAsDataURL(file);
+                        function handleReaderLoad(evt){
+                        b64Marca=evt.target.result;
+                        fileNameMarca=file.name;
+                        fileSizeMarca=file.size;
+                        contentTypeMarca=file.type;
+                        }
+                    }
+                });
+                $("#marcaAguaUpload").toggleClass("dropzone");
+            },
+            success: function (file, response) {
+                var imgName = response;
+                file.previewElement.classList.add("dz-success");  
+                dzMarcaAgua.options.maxFiles = 0;
+            },
+            error: function (file, response) {
+                if (!file.accepted) {
+                    swal('Ficheros', 'No se acepta este tipo de archivo!', 'error');
+                    this.removeFile(file);
+                }
+            },
+            maxfilesexceeded: function (file) {
+                swal('Ficheros', 'Solo se puede subir un archivo!', 'error');
+            },
+            complete: function (file, resp) {
+                if (this.getUploadingFiles().length === 0 && this.getQueuedFiles().length === 0) {}
+            },removedfile: function (file) {
+                var _ref;
+                if (file.previewElement) {
+                    if ((_ref = file.previewElement) != null) {
+                        _ref.parentNode.removeChild(file.previewElement);
+                    }
+                }
+                b64Marca="";
+                fileNameMarca="";
+                contentTypeMarca="";
+                fileSizeMarca=0;
+                dzMarcaAgua.options.maxFiles = 1;
+            }
+        });
+        
+        
+        $('#contenido').summernote({
+            toolbar:[
+                ['style',['style']],
+                ['font',['bold','italic','underline','clear']],
+                ['fontname',['fontname']],
+                ['color',['color']],
+                ['para',['ul','ol','paragraph']],
+                ['height',['height']],
+                ['table',['table']],
+                ['insert',['video','picture','link','hr']],
+                ['view',['fullscreen','codeview']]
+            ]});
+        
+        var data  = undefined
+        if(data != undefined) {
+            data.ACCION = "U";
+            SailUtils.setObjectFromDataAttribute('certificacion', 'id', data);
+            if(data.contenido !==null)
+                $('#contenido').summernote('code', Base64.decode(data.contenido));
+            //console.log('Tema',data.temas);
+            //b64Logo=data.logo;
+            var mockFile = { name: "image.jpg", size: 54246, type: "image/jpeg", accepted: true }; // use actual id server uses to identify the file (e.g. DB unique identifier)
+                //console.log("el logo",data.logo);
+            var blob = self.b64toBlob(data.logo,"image/jpeg");
+            var file = new File([blob], mockFile.name, {type: mockFile.type, lastModified: Date.now()});
+            myDropzone.emit("addedfile", file);
+            myDropzone.createThumbnailFromUrl(mockFile, file);
+            $(file.previewElement).find("[data-dz-thumbnail]").attr("src",'data:image/png;base64, '+data.logo);
+            myDropzone.emit("success", file);
+            myDropzone.emit("complete", file);
+            myDropzone.files.push(file);
+            var existingFileCount = 1; 
+            myDropzone.options.maxFiles = myDropzone.options.maxFiles - existingFileCount;
+            
+            blob = self.b64toBlob(data.marca_agua,"image/jpeg");
+            file = new File([blob], mockFile.name, {type: mockFile.type, lastModified: Date.now(),accepted: true,status: "queued"});
+            console.log('file',file);
+            dzMarcaAgua.emit("addedfile", file);
+            dzMarcaAgua.createThumbnailFromUrl(mockFile, file,'data:image/png;base64, '+data.marca_agua);
+            $(file.previewElement).find("[data-dz-thumbnail]").attr("src",'data:image/png;base64, '+data.marca_agua);
+            dzMarcaAgua.emit("success", file);
+            dzMarcaAgua.emit("complete", file);
+            dzMarcaAgua.files.push(file);
+            dzMarcaAgua.options.maxFiles = dzMarcaAgua.options.maxFiles - existingFileCount;
+            
+            if(data.temas !== null)
+            {
+                
+                var temas = JSON.parse(atob(atob(data.temas)));
+                temas.forEach(function(temaB64){
+                    console.log(JSON.parse(atob(temaB64.json))); 
+                    creaNestableTema(JSON.parse(atob(temaB64.json)));
+                });
+            }
+        }
+    
+        $('#btnCancelar').on("click", function () {
+            swal({
+                title: "Certificación",
+                text: "Desea cancelar la acción? Se perderán los cambios que no hayan sido guardados ",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                confirmButtonText: "Aceptar",
+                cancelButtonText: "Cancelar",
+                closeOnConfirm: false
+            },function(){
+                window.location.href = '/webapp/modulos/BACKEND_LIST_Certificacion'
+            });
+        });
+    });
+    
+    function guardarCertificacion(){
+        
+        $('#id_empresa').prop('disabled', false);
+        
+        var data = SailUtils.getObjectFromDataAttribute('certificacion', 'id');
+        data.contenido = Base64.encode($('#contenido').summernote('code'));
+        data.b64=b64Logo;
+        data.fileName=fileNameLogo;
+        data.contentType=contentTypeLogo;
+        data.fileSize=fileSize;
+        
+        data.b64Marca =b64Marca;
+        data.fileNameMarca =fileNameMarca;
+        data.contentTypeMarca =contentTypeMarca;
+        data.fileSizeMarca =fileSizeMarca;
+        data.temas = btoa(JSON.stringify($('#nestableTemas').nestable('serialize')));
+        console.log('data',data);
+        //return;
+        //btoa(JSON.stringify(tema))  
+        console.log(data);
+        
+        if( data.puntaje_aprobatorio === "")
+        {
+            console.log("puntaje");
+            swal("Certificaciones", "Debe especificar un puntaje aprobatorio", "warning");
+            return;
+        }
+        if( data.id_empresa == null || data.id_empresa === "")
+        {
+            console.log("id_empresa");
+            swal("Certificaciones", "Debe especificar una empresa", "warning");
+            return;
+        }
+        swal({
+          title: "Certificaciones",
+          text: "Desear registrar la certificación?",
+          type: "warning",
+          showCancelButton: true,
+          confirmButtonClass: "btn-danger",
+          confirmButtonText: "Aceptar",
+          cancelButtonText: "Cancelar",
+          closeOnConfirm: false
+        },
+        function(){
+            swal.close();
+            $('#ibox-wrapper').toggleClass('sk-loading');
+            $.ajax({
+                type: "POST",
+                dataType: "json",
+                data :JSON.stringify(data),
+                url: '/webapp/api/modulo/BACKEND_CAT_Certificacion_V2/post',
+                contentType: 'application/json; charset=utf-8',
+            }).done(function( data, textStatus, jqXHR ) {
+                if ( console && console.log ) {
+                    console.log("Resultado",data);
+                    console.log( "La solicitud se ha completado correctamente.");
+                    swal({title: "Certificación", text: "La solicitud se ha completado correctamente."},
+                        function() {
+                            window.location.href = "/webapp/modulos/BACKEND_LIST_Certificacion";
+                        }
+                    );
+                    //swal.close();
+                    //location.reload();
+                   
+                 }
+             }).fail(function( jqXHR, textStatus, errorThrown ) {
+                 if ( console && console.log ) {
+                     console.log( "La solicitud a fallado: " +  textStatus);
+                     swal("Certificaciones", "Ha ocurrido un error al guardar la certificación", "warning");
+                 }
+            }).always(function () {
+                    $('#ibox-wrapper').toggleClass('sk-loading');
+                }); 
+        });  
+    }
+    
+    function b64toBlob(b64Data, contentType, sliceSize) {
+    	contentType = contentType || '';
+    	sliceSize = sliceSize || 512;
+      
+    	var byteCharacters = atob(b64Data);
+    	var byteArrays = [];
+    
+    	for (var offset = 0; offset < byteCharacters.length; offset += sliceSize) {
+    	  var slice = byteCharacters.slice(offset, offset + sliceSize);
+    	  
+    	  var byteNumbers = new Array(slice.length);
+    	  for (var i = 0; i < slice.length; i++) {
+    			byteNumbers[i] = slice.charCodeAt(i);
+    	  }
+    	  var byteArray = new Uint8Array(byteNumbers);
+    	  byteArrays.push(byteArray);
+    	}
+    	  
+    	var blob = new Blob(byteArrays, {type: contentType});
+    	return blob;
+    }
+    	  
+    function urltoFile(url, filename, mimeType){
+         return (fetch(url)
+         .then(function(res){return res.arrayBuffer();})
+        .then(function(buf){return new File([buf], filename, {type:mimeType});})
+        );
+    }
+    </script>
+
+</head>
+<body>
+    <!-- Wrapper-->
+    <div id="wrapper">
+        <!-- Navigation -->
+            
+<nav class="navbar-default navbar-static-side" role="navigation">
+    <div class="sidebar-collapse">
+        <ul class="nav" id="side-menu">
+            <li class="nav-header">
+                <div class="dropdown profile-element">
+                    <a data-toggle="dropdown" class="dropdown-toggle" href="#">
+                        <span class="clear">
+                            <span class="block m-t-xs">
+                                <strong class="font-bold">Administrador</strong>
+                            </span> <span class="text-muted text-xs block">Skills<b class="caret"></b></span>
+                        </span>
+                    </a>
+                </div>
+                <div class="logo-element">
+                    ZCG+
+                </div>
+            </li>
+            <li class=" ">
+                <a href="/webapp/Modulos/BACKEND_LIST_Certificacion">
+                    <i class="glyphicon glyphicon-education"></i>
+                    <span class="nav-label" data-i18n="nav.metrics">Competencias</span> 
+                </a>
+            </li>
+            <li class="">
+                <a href="/webapp/Modulos/BACKEND_LIST_Usuario">
+                    <i class="fa fa-user"></i>
+                    <span class="nav-label" data-i18n="nav.landing">Usuarios</span>
+                </a>
+            </li>
+            <li class=" ">
+                <a href="/webapp/Modulos/BACKEND_TodosResultados"><i class="glyphicon glyphicon-list-alt"></i> <span class="nav-label">Resultados</span></a>
+            </li>
+              <li class=" ">
+                <a href="/webapp/Modulos/FRONTEND_LIST_Certificaciones_Usuario"><i class="glyphicon glyphicon-list-alt"></i> <span class="nav-label">Competencias por usuarios</span></a>
+            </li>
+
+	   <li class=" ">
+                <a href="/webapp/Modulos/FRONTEND_LIST_Usuario_Certificaciones"><i class="glyphicon glyphicon-list-alt"></i> <span class="nav-label">Usuario por competencia</span></a>
+            </li>
+
+	  <li class=" ">
+                <a href="/webapp/Modulos/BACKEND_LIST_Usuario_Avances"><i class="glyphicon glyphicon-list-alt"></i> <span class="nav-label">Avances</span></a>
+            </li>
+        </ul>
+    </div>
+</nav>
+        <!-- Page wraper -->
+        <div id="page-wrapper" class="gray-bg">
+            <!-- Top Navbar -->
+            
+<div class="row border-bottom">
+    <nav class="navbar navbar-static-top white-bg" role="navigation" style="margin-bottom: 0">
+        <div class="navbar-header">
+            <a class="navbar-minimalize minimalize-styl-2 btn btn-primary " href="#"><i class="fa fa-bars"></i> </a>
+            <form role="search" class="navbar-form-custom" method="post" action="">
+                <div class="form-group">
+                    
+                </div>
+            </form>
+        </div>
+        <ul class="nav navbar-top-links navbar-right">
+            <li> <img id="logo" src="/webapp/Files/logotipos/LOGOMICROCONSULTOR.png" style="height: 100px;width: auto;padding: 10px;" /></li>
+            <li><a href="/webapp/login/logout">Salir</a></li>
+        </ul>
+        
+    </nav>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        var data = {"id_empresa":2203,"nombre":"Skills","descripcion":"","fecha_creacion":"2023-11-06T18:20:14.003","estatus":1,"logo":""};
+        if (data != undefined) $("#logo").attr("src", 'data:image/png;base64, ' + data.logo);
+    });
+</script>
+            <!-- Main view  -->
+            
+                
+
+            <script id="scriptApi" type="text/javascript">
+             var GenerateApi = function(root)
+                {
+
+                            root = root === undefined ? 'BACKEND_CAT_Certificacion_V2' : root;
+                            return {
+                                call: function(method, data, callback, error)
+                                {
+                                    data = data === undefined || data == null ?{ }:data;
+                                    var dataToSend = JSON.stringify(data);
+                            $.ajax({
+                                        type: "POST",
+                                        dataType: "json",
+                                        data: dataToSend,
+                                        contentType: "application/json; charset=utf-8",
+                                        url: "/webapp/api/modulo/" + root + "/" + method,
+                                    })
+                                     .done(function(data, textStatus, jqXHR) {
+                                        if (callback !== undefined)
+                                        {
+                                            callback(data, textStatus, jqXHR);
+                                        }
+                                    })
+                                     .fail(function(jqXHR, textStatus, errorThrown) {
+                                        if (error != undefined)
+                                        {
+                                            error(jqXHR, textStatus, errorThrown)
+                                         }
+                                    });
+                                },
+                        getApi: function(newApi){ return GenerateApi(newApi)}
+                            }
+                        }
+                        window.Api = GenerateApi();
+                        (elem = document.getElementById('scriptApi')).parentNode.removeChild(elem);
+            </script>
+
+
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>Competencias</h2>
+        <ol class="breadcrumb">
+             <li><a>Competencia</a></li>
+            <li><a href="/webapp/modulos/BACKEND_LIST_Certificacion">Lista</a></li>
+            <li class="active"><strong>Alta/Edición</strong></li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+    </div>
+</div>
+<div id="ibox-wrapper" class="wrapper wrapper-content animated fadeInRight">
+    <div class="sk-spinner sk-spinner-circle">
+                <div class="sk-circle1 sk-circle"></div>
+                <div class="sk-circle2 sk-circle"></div>
+                <div class="sk-circle3 sk-circle"></div>
+                <div class="sk-circle4 sk-circle"></div>
+                <div class="sk-circle5 sk-circle"></div>
+                <div class="sk-circle6 sk-circle"></div>
+                <div class="sk-circle7 sk-circle"></div>
+                <div class="sk-circle8 sk-circle"></div>
+                <div class="sk-circle9 sk-circle"></div>
+                <div class="sk-circle10 sk-circle"></div>
+                <div class="sk-circle11 sk-circle"></div>
+                <div class="sk-circle12 sk-circle"></div>
+            </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Nueva Competencia <small>Alta de nueva competencia</small></h5>
+                </div>
+                <div class="ibox-content">
+                    
+                    <form id="certificacion" method="get" class="form-horizontal">
+                        <div class="form-group">
+                            <label class="col-sm-1 control-label" >Empresa</label>
+                            <div class="col-sm-10">
+                                <select data-id="id_empresa" class="form-control m-b" id="id_empresa" name="id_empresa">
+                                            <option value="2203">Skills</option>
+  
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-1 control-label">Nombre</label>
+                            <div class="col-sm-10"><input data-id="nombre" type="text" id="nombre" class="form-control" ></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-1 control-label">Descripción</label>
+                            <div class="col-sm-10"><textarea style="resize:none" data-id="descripcion" id="descripcion" class="form-control" rows="3"></textarea></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-1 control-label">Bienvenida</label>
+                            <div class="col-sm-10"><textarea style="resize:none" data-id="contenido" id="contenido" class="form-control" rows="10"></textarea></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-1 control-label">Contenido</label>
+                            
+                            <div class="col-lg-10 ">
+                                    <button id="btnTema" class="btn btn-success" type="button" onclick=""  data-toggle="modal" data-target="#modalTemas">Agregar tema</button>
+                                <div class="dd" id="nestableTemas">
+                                    <ol class="dd-list outer" id="nestableTemasElements">
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="form-group">
+                            <label class="col-sm-1 control-label">Texto Reporte</label>
+                            <div class="col-sm-10"><textarea style="resize:none" data-id="textoReporte" type="text" id="textoReporte" class="form-control" rows="4" ></textarea></div>
+                        </div>
+                         <div class="form-group">
+                            <label class="col-sm-1 control-label">Logo</label>
+                            <div id="logoUpload" class="col-sm-2"></div>
+                            <label class="col-sm-2 control-label">Marca Agua</label>
+                            <div id="marcaAguaUpload" class="col-sm-2"></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-1 control-label">Estado</label>
+                            <div class="col-sm-2">
+                                <select data-id="estatus" class="form-control m-b" id="estatus" name="estatus">
+                                    <option value="1" selected="selected">Activo</option>
+                                    <option value="0">Inactivo</option>
+                                </select>
+                            </div>
+                             <label class="col-sm-2 control-label">Puntaje aprobatorio</label>
+                            <div class="col-sm-1"><input data-id="puntaje_aprobatorio" type="number" id="puntaje_aprobatorio" class="form-control" ></div>
+                        </div>
+                        
+                        <input type="hidden" data-id="ACCION" value="C" />
+                        <input type="hidden" data-id="id_certificacion" id="id_certificacion" value="0" />
+                        <!-- <input id="img" type="hidden" data-id="img" /> -->
+                        <div class="clearfix"></div>
+                    </form>
+                        <div class="row"></div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <div class="col-sm-4 col-sm-offset-1">
+                                <button id="btnCancelar" class="btn btn-white" type="button">Cancelar</button>
+                                <button id="btnGuardar" class="btn btn-primary" onclick="guardarCertificacion()" type="button">Guardar Cambios</button>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal inmodal" id="modalTemas" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content animated fadeIn">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" onclick="limpiarModalTema()"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <i class="fa fa-file-text-o"></i>
+                <h4 class="modal-title">Tema</h4>
+            </div>
+            <div class="modal-body">
+            <div class="row">
+                <label class="col-sm-2 control-label">Titulo</label>
+                <div class="col-sm-12"><input data-id="titulo-tema" type="text" id="titulo-tema" class="form-control" ></div>
+                
+                <label class="col-sm-2 control-label" >Tipo de vídeo</label>
+                <div class="col-sm-12">
+                    <select data-id="tipo_video" class="form-control m-b" id="tipo_video" name="tipo_video" onchange="cambioTipoVideo()">
+                        <option value="1">Vídeo Youtube</option>
+                        <option value="2">Vídeo interactivo</option>
+                        <option value="3">Enlace externo</option>
+                    </select>         
+                </div>
+           
+                <label class="col-sm-3 control-label" id="label-video">Link de Video</label>
+                <div class="col-sm-12"><input data-id="url-video" type="text" id="urlVideo" class="form-control" ></div>
+                
+                <label class="col-sm-12 control-label tipo_video_interactivo_group">Video interactivo</label>
+                <div class="col-sm-12 tipo_video_interactivo_group">
+                <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+                    <div class="form-control" data-trigger="fileinput"><i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+                    <span class="input-group-addon btn btn-default btn-file"><span class="fileinput-new">Seleccionar Archivo zip</span><span class="fileinput-exists">Cambiar</span><input id="fileInteractive" type="file" name="fileInteractive"></span>
+                    <a href="#" class="input-group-addon btn btn-default fileinput-exists" data-dismiss="fileinput">Quitar</a>
+                    <span id="btnProcesar" onclick="UploadInteractiveFile()" class="ladda-button btn btn-danger input-group-addon btn btn-default fileinput-exists " data-style="expand-right">Procesar</span>
+                </div></div>
+            </div>
+            <div class="row">
+                <label class="col-sm-2 control-label"></label>
+                <div class="col-sm-12">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <i class="fa fa-list"></i> Ejercicio
+                        </div>
+                        <div class="panel-body">
+                            <p>
+                                <div class="form-group">
+                                    <label class="col-sm-12 control-label">Descripción</label>
+                                    <div class="col-sm-12"><textarea style="resize:none" data-id="ejercicio_descripcion" id="ejercicio_descripcion" class="form-control" rows="3"></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-12 control-label"></label>
+                                    <div class="col-sm-12 ">
+                                    <div class="input-group">
+                                        <input type="text" id="txtNuevoElemento" class="form-control"> <span class="input-group-btn">
+                                            <button type="button" class="btn btn-primary" onclick="quiz_agregarElemento()" >
+                                                Agregar
+                                            </button>
+                                        </span>
+                                    </div>
+                                    </div>
+                                </div>
+                                <hr/>
+                                <div class="col-lg-12">
+                                    <div class="dd" id="nestableEjecicio">
+                                        <ol class="dd-list outer" id="nestableElements">
+                                        
+                                        </ol>
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div><textarea id="nestable-output" class="form-control" style="display:none"></textarea>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="form-group">
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-white" onclick="limpiarModalTema()">Limpiar</button>
+                <button type="button" class="btn btn-primary" onclick="tema_aceptar()">Guardar</button>
+            </div>
+            <div class="clearfix"></div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+            <!-- Footer -->
+            
+<div class="footer">
+    <div class="pull-right">
+       
+    </div>
+    <div>
+        <strong>Copyright</strong> ZIMA Consulting Group S.A de C.V. &copy; 2026
+    </div>
+</div>
+
+        </div>
+        <!-- End page wrapper-->
+    </div>
+    <!-- End wrapper-->
+</body>
+</html>
